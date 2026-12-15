@@ -1,0 +1,8 @@
+# Le dossier de publication change avec Nuxt 4 (dist → .output/public) :
+# cette config prime sur celle de l'interface Netlify.
+[build]
+  command = "yarn generate"
+  publish = ".output/public"
+
+[build.environment]
+  NODE_VERSION = "24"

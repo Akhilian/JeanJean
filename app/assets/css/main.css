@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Fraunces;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf") format("truetype");
+}
+
+@theme {
+  --font-fraunces: Fraunces, serif;
+
+  --color-ocre: #ebeaea;
+  --color-brun: #dfd0bf;
+  --color-brunFonce: #b14829;
+  --color-vertclair: #62815c;
+  --color-vert: #3b4e43;
+}
+
+@utility bg-fond-jeanjean {
+  background-image: url("/bg-jeanjean.webp");
+}
+
+/* Tailwind 4 utilise currentColor comme couleur de bordure par défaut ;
+   on garde le gris de Tailwind 3 pour ne pas changer le rendu. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
