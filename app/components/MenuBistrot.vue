@@ -1,9 +1,7 @@
 <template>
-  <a
+  <NuxtLink
     class="text-center text-white max-w-sm p-8 pt-0"
-    href="/menu.pdf"
-    target="_blank"
-    rel="noopener"
+    to="/menu"
   >
     <div class="bg-vert rounded-full p-4 pr-8 gap-4 flex items-center">
       <svg
@@ -23,5 +21,5 @@
       </svg>
       Découvrir le menu
     </div>
-  </a>
+  </NuxtLink>
 </template>
