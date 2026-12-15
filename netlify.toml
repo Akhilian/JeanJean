@@ -1,8 +1,4 @@
-# Le dossier de publication change avec Nuxt 4 (dist → .output/public) :
-# cette config prime sur celle de l'interface Netlify.
+# Sur Netlify, Nuxt utilise le preset netlify-static et génère le site dans dist/.
 [build]
   command = "yarn generate"
-  publish = ".output/public"
-
-[build.environment]
-  NODE_VERSION = "24"
+  publish = "dist"

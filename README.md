@@ -22,7 +22,7 @@ yarn dev          # serveur de dev sur http://localhost:3000
 yarn lint         # ESLint
 yarn typecheck    # vérification des types
 yarn test         # tests Vitest
-yarn generate     # site statique dans .output/public (déployé par Netlify)
+yarn generate     # site statique (.output/public en local, dist/ sur Netlify)
 ```
 
 Stack : [Nuxt 4](https://nuxt.com), Vue 3, Tailwind CSS 4.
