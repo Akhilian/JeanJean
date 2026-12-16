@@ -24,12 +24,13 @@ export default defineNuxtModule({
     await rm(outDir, { recursive: true, force: true })
     await mkdir(outDir, { recursive: true })
 
-    const pages: string[] = []
+    const pages: { src: string, width: number, height: number }[] = []
     const document = await pdf(buffer, { scale: 2, format: 'jpg' })
     for await (const image of document) {
       const name = `page-${pages.length + 1}.${hash}.jpg`
       await writeFile(join(outDir, name), image)
-      pages.push(`${baseURL}/${name}`)
+      // Dimensions dans le HTML : pas de saut de mise en page au chargement.
+      pages.push({ src: `${baseURL}/${name}`, ...jpegSize(image) })
     }
 
     nuxt.options.nitro.publicAssets ||= []
@@ -37,3 +38,17 @@ export default defineNuxtModule({
     nuxt.options.appConfig.menuPages = pages
   },
 })
+
+/** Lit la largeur et la hauteur dans l'en-tête SOF d'un JPEG. */
+function jpegSize(jpeg: Buffer): { width: number, height: number } {
+  let offset = 2
+  while (offset < jpeg.length) {
+    const marker = jpeg.readUInt16BE(offset)
+    const length = jpeg.readUInt16BE(offset + 2)
+    if (marker >= 0xFFC0 && marker <= 0xFFCF && ![0xFFC4, 0xFFC8, 0xFFCC].includes(marker)) {
+      return { height: jpeg.readUInt16BE(offset + 5), width: jpeg.readUInt16BE(offset + 7) }
+    }
+    offset += 2 + length
+  }
+  throw new Error('menu-pdf : dimensions du JPEG introuvables')
+}

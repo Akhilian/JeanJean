@@ -22,6 +22,20 @@
   background-image: url("/bg-jeanjean.webp");
 }
 
+/* Surfaces du navigateur aux couleurs du site */
+@layer base {
+  ::selection {
+    background-color: var(--color-vert);
+    color: var(--color-ocre);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-vert);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
 /* Tailwind 4 utilise currentColor comme couleur de bordure par défaut ;
    on garde le gris de Tailwind 3 pour ne pas changer le rendu. */
 @layer base {
