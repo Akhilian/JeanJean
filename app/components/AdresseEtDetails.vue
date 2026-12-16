@@ -17,8 +17,14 @@
     <div>
       <TitreInfosPratiques>Contact</TitreInfosPratiques>
       <DetailsInfosPratiques>
-        <a href="tel:+33182022683" class="focus-visible:outline-white">01.82.02.26.83</a><br>
-        <a href="mailto:contact@jeanjeanrestaurant.fr" class="focus-visible:outline-white">contact@jeanjeanrestaurant.fr</a>
+        <a
+          href="tel:+33182022683"
+          class="focus-visible:outline-white"
+        >01.82.02.26.83</a><br>
+        <a
+          href="mailto:contact@jeanjeanrestaurant.fr"
+          class="focus-visible:outline-white"
+        >contact@jeanjeanrestaurant.fr</a>
       </DetailsInfosPratiques>
     </div>
   </div>

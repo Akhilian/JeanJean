@@ -1,9 +1,9 @@
 <template>
-  <section class="text-center grid gap-6 md:gap-8">
+  <section class="text-center grid gap-5 md:gap-8">
     <img
       src="/photos/logo.png"
       alt="Jeanjean"
-      class="h-40 md:h-60 m-auto"
+      class="h-32 md:h-60 m-auto"
     >
     <h1 class="font-semibold text-3xl tracking-wide leading-tight text-balance">
       Découvrez un bistrot moderne, au cœur du quartier Garibaldi.
