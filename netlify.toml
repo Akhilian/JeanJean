@@ -1,0 +1,4 @@
+# Sur Netlify, Nuxt utilise le preset netlify-static et génère le site dans dist/.
+[build]
+  command = "yarn generate"
+  publish = "dist"
