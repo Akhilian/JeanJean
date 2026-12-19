@@ -24,7 +24,7 @@
     "pdf-to-img": "^7.0.2",
     "tailwindcss": "^4.3.5",
     "vue": "^3.5.47",
-    "vue-router": "^5.7.1"
+    "vue-router": "^5.7.2"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
@@ -34,6 +34,6 @@
     "happy-dom": "^21.0.4",
     "typescript": "^6",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.1"
+    "vue-tsc": "^3.4.2"
   }
 }
